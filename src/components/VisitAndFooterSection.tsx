@@ -1,9 +1,10 @@
 import React from 'react';
-import { Clock, Instagram, Lock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, ExternalLink, Instagram, Lock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getLogoAsset, getShopAssets } from '../lib/mediaRegistry';
 import {
   BOUTIQUE_PHONE_DISPLAY,
+  GOOGLE_MAPS_URL,
   INSTAGRAM_URL,
   SHOP_ADDRESS,
   buildWhatsAppLink,
@@ -48,6 +49,15 @@ export const VisitAndFooterSection: React.FC = () => {
                     <p className="text-sm sm:text-base text-black font-medium mt-1 leading-relaxed">
                       {SHOP_ADDRESS}
                     </p>
+                    <a
+                      href={GOOGLE_MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-black underline underline-offset-4 mt-2 hover:text-[#444444]"
+                    >
+                      <span>Open in Google Maps</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
                 </div>
 
@@ -112,34 +122,37 @@ export const VisitAndFooterSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Google Map Placeholder + Storefront Photo */}
+            {/* Google Map + Storefront Photo */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/* Google Maps Placeholder */}
-              <div className="border border-dashed border-black/40 bg-[#FAFAFA] p-6 flex flex-col justify-between min-h-[300px]">
-                <div>
-                  <div className="inline-flex items-center gap-2 border border-[#D4D4D4] bg-white px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-black">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>Map Pin</span>
-                  </div>
-                  <h3 className="font-editorial text-2xl font-medium text-black mt-4">
-                    Google Maps Location — Verification Pending
-                  </h3>
-                  <p className="text-xs text-[#555555] mt-2 leading-relaxed">
-                    Our official Google Maps pin is currently under verification. You can easily
-                    find us on Thimmaraya Swamy Temple Main Road, Near Mahadeshwara Temple, Anekal
-                    562106.
-                  </p>
+              {/* Verified Google Maps Card */}
+              <div className="border border-[#E5E5E5] bg-white p-2 flex flex-col justify-between min-h-[300px]">
+                <div className="relative flex-1 min-h-[220px] bg-[#FAFAFA] border border-[#E5E5E5] overflow-hidden">
+                  <iframe
+                    title="Siri Gowri Boutique on Google Maps"
+                    src="https://www.google.com/maps?q=Siri+Gowri+Boutique,+Thimmaraya+Swamy+Temple+Main+Road,+Anekal+562106&output=embed"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="w-full h-full min-h-[220px] border-0"
+                    allowFullScreen
+                  />
                 </div>
 
-                <div className="pt-4 border-t border-[#E5E5E5] mt-6">
+                <div className="pt-3 px-1 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#444444]">
+                    <span className="inline-flex items-center gap-1.5 text-black font-medium">
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>Verified Location</span>
+                    </span>
+                    <span>Anekal</span>
+                  </div>
                   <a
-                    href={visitWhatsApp}
+                    href={GOOGLE_MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 border border-black bg-white text-black py-2.5 px-4 text-[11px] uppercase tracking-[0.15em] hover:bg-black hover:text-white transition-colors"
+                    className="inline-flex w-full items-center justify-center gap-2 bg-black text-white py-2.5 px-4 text-[11px] uppercase tracking-[0.15em] hover:bg-[#222222] transition-colors"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>Request Live Location on WhatsApp</span>
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>Get Directions on Google Maps</span>
                   </a>
                 </div>
               </div>

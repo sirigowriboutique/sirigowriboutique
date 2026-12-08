@@ -4,6 +4,7 @@ export const WHATSAPP_NUMBER = '919916026326';
 export const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const BOUTIQUE_PHONE_DISPLAY = '+91 9916026326';
 export const INSTAGRAM_URL = 'https://www.instagram.com/sirigowriboutique/';
+export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/u4LFdiViYFX7CgXC9';
 export const SHOP_ADDRESS =
   'Thimmaraya Swamy Temple Main Road, Near Mahadeshwara Temple, ANEKAL - 562 106';
 
